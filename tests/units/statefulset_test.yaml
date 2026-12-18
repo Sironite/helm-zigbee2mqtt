@@ -89,3 +89,32 @@ tests:
             secret:
               secretName: zigbee2mqtt-config
               defaultMode: 0440
+
+  - it: does not copy or mount an external secret with copyToData false
+    set:
+      externalSecrets.enabled: true
+      externalSecrets.items:
+        - name: zigbee2mqtt-config
+          secretStoreRef: my-secret-store
+          remoteKey: zigbee2mqtt-config
+          secretKey: configuration.yaml
+        - name: zigbee2mqtt-mqtt
+          secretStoreRef: my-secret-store
+          remoteKey: mqtt-user-zigbee2mqtt
+          remoteProperty: password
+          secretKey: password
+          copyToData: false
+    asserts:
+      - notContains:
+          path: spec.template.spec.initContainers[0].volumeMounts
+          content:
+            name: zigbee2mqtt-mqtt
+            mountPath: /mnt/secrets/zigbee2mqtt-mqtt/password
+            subPath: password
+            readOnly: true
+      - notMatchRegex:
+          path: spec.template.spec.initContainers[0].command[2]
+          pattern: zigbee2mqtt-mqtt
+      - matchRegex:
+          path: spec.template.spec.initContainers[0].command[2]
+          pattern: /mnt/secrets/zigbee2mqtt-config/configuration.yaml

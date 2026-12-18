@@ -123,6 +123,10 @@ externalSecrets:
   #   secretKey: configuration.yaml
   #   # File permission on the mounted secret. 0444 = world-readable.
   #   defaultMode: 0444
+  #   # Copy the secret into /app/data on first start (default true). Set false for
+  #   # a secret only used via `env` (valueFrom.secretKeyRef), e.g. the MQTT password
+  #   # in ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD, so it never lands on the PVC.
+  #   copyToData: true
 
 # -- Authentik proxy outpost for the Zigbee2MQTT frontend.
 # An outpost is a lightweight reverse proxy that enforces Authentik SSO authentication

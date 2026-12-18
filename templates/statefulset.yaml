@@ -30,7 +30,9 @@ spec:
         - |
           {{- if .Values.externalSecrets.enabled }}
           {{- range .Values.externalSecrets.items }}
+          {{- if or (not (hasKey . "copyToData")) .copyToData }}
           [ -f /app/data/{{ .secretKey }} ] || { echo "Copying {{ .secretKey }}"; cp /mnt/secrets/{{ .name }}/{{ .secretKey }} /app/data/{{ .secretKey }}; chmod {{ default 0440 .defaultMode }} /app/data/{{ .secretKey }}; }
+          {{- end }}
           {{- end }}
           {{- end }}
           {{- if or .Values.config.existingSecret .Values.config.existingConfigMap }}
@@ -41,10 +43,12 @@ spec:
           mountPath: /app/data
         {{- if .Values.externalSecrets.enabled }}
         {{- range .Values.externalSecrets.items }}
+        {{- if or (not (hasKey . "copyToData")) .copyToData }}
         - name: {{ .name }}
           mountPath: /mnt/secrets/{{ .name }}/{{ .secretKey }}
           subPath: {{ .secretKey }}
           readOnly: true
+        {{- end }}
         {{- end }}
         {{- end }}
         {{- if or .Values.config.existingSecret .Values.config.existingConfigMap }}
@@ -101,10 +105,12 @@ spec:
       volumes:
       {{- if .Values.externalSecrets.enabled }}
       {{- range .Values.externalSecrets.items }}
+      {{- if or (not (hasKey . "copyToData")) .copyToData }}
       - name: {{ .name }}
         secret:
           secretName: {{ .name }}
           defaultMode: {{ default 0440 .defaultMode }}
+      {{- end }}
       {{- end }}
       {{- end }}
       {{- if .Values.config.existingSecret }}
