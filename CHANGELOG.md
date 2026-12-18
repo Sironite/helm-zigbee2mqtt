@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.4.2...zigbee2mqtt-v1.5.0) (2026-12-18)
+
+
+### Features
+
+* copyToData flag to keep an external secret out of /app/data ([#9](https://github.com/Sironite/helm-zigbee2mqtt/issues/9)) ([eebaca3](https://github.com/Sironite/helm-zigbee2mqtt/commit/eebaca350536dd91f3c34a342507b19896e58508))
+
 ## [1.4.2](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.4.1...zigbee2mqtt-v1.4.2) (2026-09-05)
 
 
