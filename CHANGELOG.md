@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.5.0...zigbee2mqtt-v1.6.0) (2026-12-30)
+
+
+### Features
+
+* **deps:** update ghcr.io/goauthentik/proxy docker tag to v2026.11.1 ([#12](https://github.com/Sironite/helm-zigbee2mqtt/issues/12)) ([345aaa4](https://github.com/Sironite/helm-zigbee2mqtt/commit/345aaa413d91100e9eee2adab5c02396c7844b65))
+
+
+### Bug Fixes
+
+* **deps:** update koenkk/zigbee2mqtt docker tag to v2.14.4 ([#11](https://github.com/Sironite/helm-zigbee2mqtt/issues/11)) ([4a9d356](https://github.com/Sironite/helm-zigbee2mqtt/commit/4a9d356cd06824b349a1761bcf87274da9ee8e63))
+
 ## [1.5.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.4.2...zigbee2mqtt-v1.5.0) (2026-12-18)
 
 
