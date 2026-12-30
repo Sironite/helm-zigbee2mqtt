@@ -1,0 +1,47 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+annotations:
+  artifacthub.io/category: integration-delivery
+  artifacthub.io/changes: |
+    - kind: added
+      description: Initial release
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/links: |
+    - name: Zigbee2MQTT
+      url: https://www.zigbee2mqtt.io
+    - name: Source
+      url: https://github.com/sironite/helm-zigbee2mqtt
+  artifacthub.io/prerelease: "false"
+apiVersion: v2
+appVersion: 2.14.4
+description: Zigbee2MQTT on Kubernetes — bridges Zigbee devices to MQTT
+home: https://www.zigbee2mqtt.io
+icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/zigbee2mqtt.png
+keywords:
+- - zigbee2mqtt
+- - zigbee
+- - mqtt
+- - iot
+- - home-automation
+maintainers:
+- - name: sironite
+  url: https://github.com/sironite
+name: zigbee2mqtt
+sources:
+- - https://github.com/Koenkk/zigbee2mqtt
+- - https://github.com/sironite/helm-zigbee2mqtt
+type: application
+version: 1.6.0
+
+...
+files:
+  zigbee2mqtt-1.6.0.tgz: sha256:1ea4de94d6a31849f2b929ddac22744cd15e83580616f498b64e28ca83c3b709
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0Fgms1DWsJEJGS1fu6+TAiRRQAAAAAABwAIHNhbHRAbm90YXRpb25z
+Lm9wZW5wZ3Bqcy5vcmdZplTLU/Yq2PhTPpnwk6FuMfXkq4iDieW/gu+RQN8GchYh
+BNxo1ll5fY7SMucbq5GS1fu6+TAiAACJ6QD/fsHt+zakfmJOwii6p9/PfNW0EN2t
+g7KvfgZpyoAo4soBAKeXwhm2+pj6n22lMeGeIPrzfSchUY8DXVTmANOqzSAJ
+-----END PGP SIGNATURE-----
