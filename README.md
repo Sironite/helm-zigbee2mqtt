@@ -1,7 +1,7 @@
 # zigbee2mqtt
 
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/helm-zigbee2mqtt)](https://artifacthub.io/packages/search?repo=helm-zigbee2mqtt)
-[![Version: 1.5.0](https://img.shields.io/badge/Version-1.5.0-informational?style=flat-square)](https://github.com/Sironite/helm-zigbee2mqtt/releases/tag/zigbee2mqtt-v1.5.0) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) [![AppVersion: 2.14.1](https://img.shields.io/badge/AppVersion-2.14.1-informational?style=flat-square)](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.1)
+[![Version: 1.6.0](https://img.shields.io/badge/Version-1.6.0-informational?style=flat-square)](https://github.com/Sironite/helm-zigbee2mqtt/releases/tag/zigbee2mqtt-v1.6.0) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) [![AppVersion: 2.14.4](https://img.shields.io/badge/AppVersion-2.14.4-informational?style=flat-square)](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.4)
 
 Zigbee2MQTT on Kubernetes — bridges Zigbee devices to MQTT
 
@@ -24,7 +24,7 @@ helm install zigbee2mqtt sironite/zigbee2mqtt \
 
 ```bash
 helm install zigbee2mqtt oci://ghcr.io/sironite/zigbee2mqtt \
-  --version 1.5.0 \
+  --version 1.6.0 \
   --namespace zigbee2mqtt --create-namespace \
   -f my-values.yaml
 ```
@@ -232,7 +232,7 @@ Both `networkPolicy.cilium` and `networkPolicy.kubernetes` share the same namesp
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| authentikOutpost | object | `{"authentikHost":"","authentikHostBrowser":"","enabled":false,"existingSecret":"","externalSecret":{"enabled":false,"remoteKey":"","secretStoreRef":""},"image":{"repository":"ghcr.io/goauthentik/proxy","tag":"2026.5.3"},"resources":{"limits":{"cpu":"200m","memory":"256Mi"},"requests":{"cpu":"20m","memory":"64Mi"}}}` | Authentik proxy outpost for the Zigbee2MQTT frontend. An outpost is a lightweight reverse proxy that enforces Authentik SSO authentication before forwarding traffic to Z2M. Requires [Authentik](https://goauthentik.io) installed in the cluster and a Proxy Provider + Outpost configured for Zigbee2MQTT. When enabled, point the HTTPRoute backend to port 9000 of the outpost service instead of port 8080 of the Zigbee2MQTT service. |
+| authentikOutpost | object | `{"authentikHost":"","authentikHostBrowser":"","enabled":false,"existingSecret":"","externalSecret":{"enabled":false,"remoteKey":"","secretStoreRef":""},"image":{"repository":"ghcr.io/goauthentik/proxy","tag":"2026.11.1"},"resources":{"limits":{"cpu":"200m","memory":"256Mi"},"requests":{"cpu":"20m","memory":"64Mi"}}}` | Authentik proxy outpost for the Zigbee2MQTT frontend. An outpost is a lightweight reverse proxy that enforces Authentik SSO authentication before forwarding traffic to Z2M. Requires [Authentik](https://goauthentik.io) installed in the cluster and a Proxy Provider + Outpost configured for Zigbee2MQTT. When enabled, point the HTTPRoute backend to port 9000 of the outpost service instead of port 8080 of the Zigbee2MQTT service. |
 | authentikOutpost.authentikHost | string | `""` | Cluster-internal URL of the Authentik server (used by the outpost to validate sessions). |
 | authentikOutpost.authentikHostBrowser | string | `""` | Public-facing Authentik URL (used for browser redirects to the login page). |
 | authentikOutpost.enabled | bool | `false` | Enable the Authentik proxy outpost Deployment and Service. |
@@ -241,7 +241,7 @@ Both `networkPolicy.cilium` and `networkPolicy.kubernetes` share the same namesp
 | authentikOutpost.externalSecret.enabled | bool | `false` | Enable ExternalSecret rendering for the outpost token. |
 | authentikOutpost.externalSecret.remoteKey | string | `""` | Key in the secret store that holds the outpost token (must have a `token` property). |
 | authentikOutpost.externalSecret.secretStoreRef | string | `""` | ClusterSecretStore name. |
-| authentikOutpost.image | object | `{"repository":"ghcr.io/goauthentik/proxy","tag":"2026.5.3"}` | Authentik proxy image. |
+| authentikOutpost.image | object | `{"repository":"ghcr.io/goauthentik/proxy","tag":"2026.11.1"}` | Authentik proxy image. |
 | authentikOutpost.resources | object | `{"limits":{"cpu":"200m","memory":"256Mi"},"requests":{"cpu":"20m","memory":"64Mi"}}` | Resource requests and limits for the outpost proxy container. |
 | config | object | `{"existingConfigMap":"","existingSecret":""}` | Mount `configuration.yaml` from an existing Kubernetes resource. Use `existingSecret` for configs containing credentials (MQTT passwords, network keys). Use `existingConfigMap` for configs without sensitive data (ignored when `existingSecret` is set). The resource must contain a key named `configuration.yaml`. Mutually exclusive with `externalSecrets` — use one approach, not both. |
 | config.existingConfigMap | string | `""` | Name of an existing ConfigMap containing `configuration.yaml`. |
