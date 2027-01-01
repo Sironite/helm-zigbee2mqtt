@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.7.0...zigbee2mqtt-v1.8.0) (2027-01-01)
+
+
+### Features
+
+* pin the default image to its digest ([#18](https://github.com/Sironite/helm-zigbee2mqtt/issues/18)) ([cd4243e](https://github.com/Sironite/helm-zigbee2mqtt/commit/cd4243e7b51df07befb696b276bef2134b81b140))
+
 ## [1.7.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.6.0...zigbee2mqtt-v1.7.0) (2027-01-01)
 
 
