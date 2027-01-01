@@ -36,3 +36,17 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- define "zigbee2mqtt.authentikOutpostSecretName" -}}
 {{- include "zigbee2mqtt.fullname" . }}-authentik-outpost-token
 {{- end }}
+
+{{/*
+Container image reference. With no tag and the default repository, the image is pinned to the digest in the
+Chart.yaml annotation sironite.github.io/image-digest (the digest of Chart.appVersion, kept current by Renovate).
+An own tag or repository gets no digest unless image.digest is set.
+*/}}
+{{- define "zigbee2mqtt.image" -}}
+{{- $digest := .Values.image.digest -}}
+{{- if and (not $digest) (not .Values.image.tag) (eq .Values.image.repository "koenkk/zigbee2mqtt") -}}
+{{- $digest = index (.Chart.Annotations | default dict) "sironite.github.io/image-digest" | default "" -}}
+{{- end -}}
+{{- printf "%s:%s" .Values.image.repository (.Values.image.tag | default .Chart.AppVersion) -}}
+{{- if $digest }}@{{ $digest }}{{ end -}}
+{{- end }}
