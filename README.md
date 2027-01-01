@@ -1,7 +1,7 @@
 # zigbee2mqtt
 
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/helm-zigbee2mqtt)](https://artifacthub.io/packages/search?repo=helm-zigbee2mqtt)
-[![Version: 1.7.0](https://img.shields.io/badge/Version-1.7.0-informational?style=flat-square)](https://github.com/Sironite/helm-zigbee2mqtt/releases/tag/zigbee2mqtt-v1.7.0) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) [![AppVersion: 2.15.0](https://img.shields.io/badge/AppVersion-2.15.0-informational?style=flat-square)](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.15.0)
+[![Version: 1.8.0](https://img.shields.io/badge/Version-1.8.0-informational?style=flat-square)](https://github.com/Sironite/helm-zigbee2mqtt/releases/tag/zigbee2mqtt-v1.8.0) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) [![AppVersion: 2.15.0](https://img.shields.io/badge/AppVersion-2.15.0-informational?style=flat-square)](https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.15.0)
 
 Zigbee2MQTT on Kubernetes — bridges Zigbee devices to MQTT
 
@@ -24,7 +24,7 @@ helm install zigbee2mqtt sironite/zigbee2mqtt \
 
 ```bash
 helm install zigbee2mqtt oci://ghcr.io/sironite/zigbee2mqtt \
-  --version 1.7.0 \
+  --version 1.8.0 \
   --namespace zigbee2mqtt --create-namespace \
   -f my-values.yaml
 ```
@@ -253,7 +253,8 @@ Both `networkPolicy.cilium` and `networkPolicy.kubernetes` share the same namesp
 | externalSecrets.items | list | `[]` | List of secrets to sync. |
 | fullnameOverride | string | `""` | Override the full resource name prefix. |
 | httproutes | list | `[]` | Gateway API `HTTPRoute` resources. Requires [Gateway API CRDs](https://gateway-api.sigs.k8s.io). |
-| image | object | `{"pullPolicy":"IfNotPresent","repository":"koenkk/zigbee2mqtt","tag":""}` | Zigbee2MQTT container image. |
+| image | object | `{"digest":"","pullPolicy":"IfNotPresent","repository":"koenkk/zigbee2mqtt","tag":""}` | Zigbee2MQTT container image. |
+| image.digest | string | `""` | Image digest (`sha256:...`), appended as `tag@digest`. When empty and `tag` and `repository` are left at their defaults, the chart uses the digest of `Chart.appVersion` from its `sironite.github.io/image-digest` annotation. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"koenkk/zigbee2mqtt"` | Image repository. |
 | image.tag | string | `""` | Image tag. Defaults to `Chart.appVersion` when empty. |
