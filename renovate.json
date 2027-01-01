@@ -6,7 +6,7 @@
     {
       "customType": "regex",
       "fileMatch": ["^Chart\\.yaml$"],
-      "matchStrings": ["appVersion: \"(?<currentValue>[^\"]+)\""],
+      "matchStrings": ["appVersion: \"(?<currentValue>[^\"]+)\"[\\s\\S]*?sironite\\.github\\.io/image-digest: \"(?<currentDigest>sha256:[a-f0-9]+)\""],
       "datasourceTemplate": "docker",
       "depNameTemplate": "koenkk/zigbee2mqtt"
     }
