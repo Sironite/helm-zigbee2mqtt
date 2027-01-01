@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.6.0...zigbee2mqtt-v1.7.0) (2027-01-01)
+
+
+### Features
+
+* **deps:** update koenkk/zigbee2mqtt docker tag to v2.15.0 ([#16](https://github.com/Sironite/helm-zigbee2mqtt/issues/16)) ([304c53f](https://github.com/Sironite/helm-zigbee2mqtt/commit/304c53fd561ba7f7b53b1c2470c931a108f60ab2))
+
 ## [1.6.0](https://github.com/Sironite/helm-zigbee2mqtt/compare/zigbee2mqtt-v1.5.0...zigbee2mqtt-v1.6.0) (2026-12-30)
 
 
